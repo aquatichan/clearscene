@@ -1,0 +1,167 @@
+{
+  "sceneCount": 24,
+  "evaluations": 72,
+  "seed": 20261226,
+  "byLevel": [
+    {
+      "level": 1,
+      "meanEdgeDensityBefore": 0.03245,
+      "meanEdgeDensityAfter": 0.02247,
+      "edgeDensityReductionPct": 30.8,
+      "meanFeatureCongestionLiteBefore": 41.38,
+      "meanFeatureCongestionLiteAfter": 27.42,
+      "featureCongestionLiteReductionPct": 33.7,
+      "meanCrowdingLoadBefore": 11.25,
+      "meanCrowdingLoadAfter": 7.32,
+      "crowdingLoadReductionPct": 34.9,
+      "clearer": 22,
+      "abstain": 2,
+      "signalLost": 0
+    },
+    {
+      "level": 2,
+      "meanEdgeDensityBefore": 0.03245,
+      "meanEdgeDensityAfter": 0.01307,
+      "edgeDensityReductionPct": 59.7,
+      "meanFeatureCongestionLiteBefore": 41.38,
+      "meanFeatureCongestionLiteAfter": 18.26,
+      "featureCongestionLiteReductionPct": 55.9,
+      "meanCrowdingLoadBefore": 11.25,
+      "meanCrowdingLoadAfter": 3.98,
+      "crowdingLoadReductionPct": 64.6,
+      "clearer": 20,
+      "abstain": 4,
+      "signalLost": 0
+    },
+    {
+      "level": 3,
+      "meanEdgeDensityBefore": 0.03245,
+      "meanEdgeDensityAfter": 0.00625,
+      "edgeDensityReductionPct": 80.7,
+      "meanFeatureCongestionLiteBefore": 41.38,
+      "meanFeatureCongestionLiteAfter": 10.35,
+      "featureCongestionLiteReductionPct": 75,
+      "meanCrowdingLoadBefore": 11.25,
+      "meanCrowdingLoadAfter": 1.51,
+      "crowdingLoadReductionPct": 86.6,
+      "clearer": 15,
+      "abstain": 0,
+      "signalLost": 9
+    }
+  ],
+  "failures": [
+    {
+      "scene": "Pale button on cloth",
+      "kind": "small-pale-target",
+      "level": 3,
+      "events": [
+        "target-erased"
+      ],
+      "reason": "Target erased by simplification."
+    },
+    {
+      "scene": "Small coin on rug",
+      "kind": "small-pale-target",
+      "level": 3,
+      "events": [
+        "target-erased"
+      ],
+      "reason": "Target erased by simplification."
+    },
+    {
+      "scene": "Tiny sticker, busy wall",
+      "kind": "small-pale-target",
+      "level": 3,
+      "events": [
+        "target-erased"
+      ],
+      "reason": "Target erased by simplification."
+    },
+    {
+      "scene": "Grey key on grey mat",
+      "kind": "posterize-risk",
+      "level": 3,
+      "events": [
+        "contrast-inverted"
+      ],
+      "reason": "Target contrast inverted by posterization."
+    },
+    {
+      "scene": "Mid-tone mug, mid table",
+      "kind": "posterize-risk",
+      "level": 3,
+      "events": [
+        "contrast-inverted"
+      ],
+      "reason": "Target contrast inverted by posterization."
+    },
+    {
+      "scene": "Slate tile among slate",
+      "kind": "posterize-risk",
+      "level": 3,
+      "events": [
+        "contrast-inverted"
+      ],
+      "reason": "Target contrast inverted by posterization."
+    },
+    {
+      "scene": "Red pen among pens",
+      "kind": "color-coded-target",
+      "level": 3,
+      "events": [],
+      "reason": "Color identity flattened: hue separated the target from every distractor and is now gone."
+    },
+    {
+      "scene": "Green leaf among leaves",
+      "kind": "color-coded-target",
+      "level": 3,
+      "events": [],
+      "reason": "Color identity flattened: hue separated the target from every distractor and is now gone."
+    },
+    {
+      "scene": "Blue block among blocks",
+      "kind": "color-coded-target",
+      "level": 3,
+      "events": [],
+      "reason": "Color identity flattened: hue separated the target from every distractor and is now gone."
+    }
+  ],
+  "abstentions": [
+    {
+      "scene": "Slate tile among slate",
+      "kind": "posterize-risk",
+      "level": 2,
+      "reason": "Metrics disagree or gains are marginal: target signal fell 19%."
+    },
+    {
+      "scene": "Red pen among pens",
+      "kind": "color-coded-target",
+      "level": 1,
+      "reason": "Metrics disagree or gains are marginal: target signal fell 11%."
+    },
+    {
+      "scene": "Red pen among pens",
+      "kind": "color-coded-target",
+      "level": 2,
+      "reason": "Metrics disagree or gains are marginal: target signal fell 20%."
+    },
+    {
+      "scene": "Green leaf among leaves",
+      "kind": "color-coded-target",
+      "level": 1,
+      "reason": "Metrics disagree or gains are marginal: target signal fell 11%."
+    },
+    {
+      "scene": "Green leaf among leaves",
+      "kind": "color-coded-target",
+      "level": 2,
+      "reason": "Metrics disagree or gains are marginal: target signal fell 24%."
+    },
+    {
+      "scene": "Blue block among blocks",
+      "kind": "color-coded-target",
+      "level": 2,
+      "reason": "Metrics disagree or gains are marginal: target signal fell 21%."
+    }
+  ]
+}
