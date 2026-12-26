@@ -1,10 +1,42 @@
 # ClearScene: After You Tidy the Picture, Can the Child Still Find It?
 
-**Research prototype.** Synthetic scenes, stand-in measures, not tested with people. It is not medical advice and measures no one's vision.
+**A check for anyone who simplifies pictures for a child who struggles with busy pages:** see what each step removes, and confirm the thing that matters is still there. A research prototype on drawn scenes.
 
 **Try it:** https://clearscene.vercel.app (no install, no account)
 
 **Simplify a picture too far and you can lose the thing you were looking for.**
+
+## What it does
+
+ClearScene draws 24 everyday-style scenes, each with one circled target, and simplifies each at three strengths: Light, Medium and Strong. Here is what you can click.
+
+- **Start.** Drag a slider and watch a coin disappear along with the clutter. Two more buttons show a red pen blending in and a grey key flipping from lighter than its background to darker.
+- **Check yours.** Load your own original and simplified pictures, circle what must be found, then compare them side by side, close up and without color. A seven-step checklist follows. Pictures stay in your browser tab and nothing is uploaded.
+- **Try a scene.** Peel one scene level by level and see exactly which objects each step removed. For the coin at Strong, outlines fall 84.1% and the target score goes from 0.131 to zero (open "Numbers and notes" to see them).
+- **All scenes** and **Chart.** All 24 at once, or every scene at every strength on one grid.
+- **What gets lost**, **How it works** and **Checklist.** The nine lost targets before and after, every formula and source, and a printable card.
+
+A **2-minute tour** button walks the main path.
+
+## What we found
+
+**A picture can score as much cleaner while the thing you need disappears.** At the Strong setting, outlines fall 80.7%, feature congestion 75.0% and crowding 86.6%, and the same setting is the only one that loses targets.
+
+Of the 9 scenes built to lose their target at Strong:
+
+| Way of judging | Lost targets caught, of 9 | Other scenes flagged, of 15 |
+|---|---|---|
+| Clutter scores alone | 0 | 0 |
+| Plus: flag if target signal falls over half | 3 | 0 |
+| **ClearScene's full rules** | **9** | **0** |
+
+We wrote both the scenes and the rules, so 9 of 9 is by design and is not an accuracy figure. 9 of 24 is not a real-world rate.
+
+| Strength | Edge density | Congestion | Crowding | Less cluttered | Unsure | Lost |
+|---|---|---|---|---|---|---|
+| Light | −30.8% | −33.7% | −34.9% | 22 | 2 | 0 |
+| Medium | −59.7% | −55.9% | −64.6% | 20 | 4 | 0 |
+| Strong | −80.7% | −75.0% | −86.6% | 15 | 0 | 9 |
 
 ## Inspiration
 
@@ -13,18 +45,6 @@ Cerebral visual impairment (CVI) is a vision problem that starts in the brain. I
 So it is natural to tidy a picture: remove the background, drop objects, flatten colors. But a clutter score is not the whole answer. In 72 children with CVI, some computer clutter scores matched what observers called cluttered, and none tracked visual fatigue [6].
 
 We pictured a teacher or parent simplifying a worksheet or a photo of a toy shelf for one child. "Is it less busy?" is easy to answer by looking. The question that matters is **"Can the thing this child needs still be found?"**
-
-## What it does
-
-ClearScene draws 24 everyday-style scenes, each with one circled target, and simplifies each at three strengths: Light, Medium and Strong. Here is what you can click.
-
-- **Start.** Drag a slider and watch a coin disappear along with the clutter. Two more buttons show a red pen blending in and a grey key flipping from lighter than its background to darker.
-- **Check yours.** Load your own original and simplified pictures, circle what must be found, then compare them side by side, close up and without color. A seven-step checklist follows. Pictures stay in your browser tab. They get no score, because our measures have not been tested on photographs.
-- **Try a scene.** Peel one scene level by level and see exactly which objects each step removed. For the coin at Strong, outlines fall 84.1% and the target score goes from 0.131 to zero (open "Numbers and notes" to see them).
-- **All scenes** and **Chart.** All 24 at once, or every scene at every strength on one grid.
-- **What gets lost**, **How it works** and **Checklist.** The nine losses before and after, every formula and source, and a printable card.
-
-A **2-minute tour** button walks the main path.
 
 ## How we built it
 
@@ -39,50 +59,9 @@ We compute four measures on the list of objects, not on pixels:
 
 A target is flagged **lost** if it is deleted, if it was told apart by color and that color is gone, if its contrast flips or vanishes, or if its signal falls by more than half. A scene is **less cluttered** only if both clutter scores fall at least 5% while the signal falls at most 10%. Anything in between is **unsure**, and a person should look.
 
-## Evaluation
+## Who it helps
 
-**Main question:** of the 9 scenes built so their target gets lost at Strong, how many does each way of judging catch?
-
-The baseline is to trust clutter scores alone, calling a picture better when edge density and congestion both fall at least 5%.
-
-| Way of judging (Strong setting) | Lost targets caught, of 9 | Other scenes flagged, of 15 |
-|---|---|---|
-| Clutter scores alone | 0 | 0 |
-| Plus: flag if target signal falls over half | 3 | 0 |
-| ClearScene's full rules | 9 | 0 |
-
-Read this carefully. **We wrote both the scenes and the rules**, so 9 of 9 is true by design and is not an accuracy figure. What the table shows is narrower: a picture can score as much cleaner on both clutter measures while its target is deleted, blended in or flipped. That happened in all 9. 9 of 24 is not a real-world rate.
-
-| Strength | Edge density | Congestion | Crowding | Less cluttered | Unsure | Lost |
-|---|---|---|---|---|---|---|
-| Light | −30.8% | −33.7% | −34.9% | 22 | 2 | 0 |
-| Medium | −59.7% | −55.9% | −64.6% | 20 | 4 | 0 |
-| Strong | −80.7% | −75.0% | −86.6% | 15 | 0 | 9 |
-
-In plain words: the setting with the best clutter scores is the only one that lost targets.
-
-## Where it fails
-
-- **"Not flagged" does not mean easy to find.** At Strong, in all 15 unflagged scenes at least two other shapes end up the same shade and color as the target. Our rules never test whether it can be picked out from them.
-- **The flipped cases are debatable.** Each flipped target becomes the only shape of its shade, so it may be easier to find. Without that rule the count is 6.
-- **The target signal can point the wrong way.** It rises in the 3 blend-in cases, where the target now matches every other object. A separate rule has to catch them.
-- **"Clutter falls" is an average.** In a few scenes the congestion score rises at some step.
-- **Drawings are not photographs,** and every object is a rounded square. "Coin" and "key" are labels.
-- **Nobody has tried it.** No teacher, parent or person with CVI has used the checklist.
-
-## Who benefits, and who could be harmed
-
-**Who could benefit:** teachers of students with visual impairment, therapists and families who adapt materials, and through them the person using those materials. We have not measured any benefit.
-
-**Who could be harmed:** a child whose materials are changed because a tool said so. A "not flagged" result could be read as "safe", and it is not. This is why pictures you load get no score, why "unsure" is an answer, and why the checklist ends by asking the person or their vision professional.
-
-## Challenges and what we learned
-
-Our target score went **up** in three scenes where the target had become identical in shade and color to everything around it, because the background had turned white. A single number was not enough.
-
-A skeptical review before submission also showed that our wording claimed too much. We had said the other 15 scenes "kept" their target. They were only not flagged, and we changed the app, the text and the video to say so.
-
-We learned that "the clutter went down" and "you can still find it" are separate checks.
+Teachers of students with visual impairment, therapists and families who adapt materials, and through them the person using those materials. It gives them a concrete question to ask of any tidied picture, a way to compare before and after on their own images, and a printable checklist. It gives no score on your own pictures, answers "unsure" when the measures disagree, and ends the checklist by asking the person or their vision professional.
 
 ## What's next
 
@@ -90,6 +69,13 @@ We learned that "the clutter went down" and "you can still find it" are separate
 - Run the published Feature Congestion measure on real photographs.
 - Build scenes someone else designs, so the rules can fail.
 - Try the checklist with teachers of students with visual impairment.
+
+## Limits
+
+- **Not a medical device or medical advice.** It measures no one's vision, and no teacher, parent or person with CVI has tried it, so no benefit is shown yet.
+- **Drawn scenes and stand-in measures.** Every object is a rounded square, and the measures have not been tested on photographs.
+- **"Not flagged" does not mean easy to find.** At Strong, in all 15 unflagged scenes at least two other shapes end up the same shade and color as the target.
+- **Three of the 9 are a judgement call.** A flipped target becomes the only shape of its shade, so it may be easier to find. Without that rule the count is 6.
 
 ## Attribution
 
