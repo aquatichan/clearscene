@@ -97,7 +97,7 @@ All scenes are drawn by our code. Fonts are Bricolage Grotesque and IBM Plex Mon
 
 ## AI tools
 
-The first build of the core and its tests was made with Muse. Claude rebuilt the interface, added tests, reviewed the claims and drafted this text. A GPT-generated image was used only as art direction and is not included. I directed the work. Scene generation, measures and verdicts are deterministic code.
+The first build of the core and its tests was made with Muse. Claude rebuilt the interface, added tests, reviewed the claims and drafted this text. A GPT-generated image was used only as art direction and is not included. The voiceover in the video was generated with ElevenLabs. I directed the work. Scene generation, measures and verdicts are deterministic code.
 
 ## References
 

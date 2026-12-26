@@ -73,6 +73,6 @@ Sources and the one claim each supports are on the Method page and in [writeup.m
 
 ## AI disclosure
 
-First build of the core and its tests: Muse. Interface, restructure, added tests and text: Claude. A GPT-generated image was used only as art direction and is not shipped. Directed by Aaron Qin. Scenes, metrics and verdicts are deterministic code.
+First build of the core and its tests: Muse. Interface, restructure, added tests and text: Claude. A GPT-generated image was used only as art direction and is not shipped. The voiceover in the submitted video was generated with ElevenLabs. Directed by Aaron Qin. Scenes, metrics and verdicts are deterministic code.
 
 Fonts: Bricolage Grotesque and IBM Plex Mono, SIL Open Font License.

@@ -59,7 +59,7 @@ Synthetic object-model scenes are not photographs and not perception. The metric
 
 ## AI disclosure
 
-The first build of the core and tests was made with Muse under Aaron Qin's direction. Claude rebuilt the interface, added tests and revised this text. A GPT-generated image was used only as art direction. All numbers are reproducible from the shipped code.
+The voiceover in the submitted video was generated with ElevenLabs. The first build of the core and tests was made with Muse under Aaron Qin's direction. Claude rebuilt the interface, added tests and revised this text. A GPT-generated image was used only as art direction. All numbers are reproducible from the shipped code.
 
 ## References
 
