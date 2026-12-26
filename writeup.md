@@ -1,75 +1,35 @@
 # ClearScene: when simplification deletes the target
 
-*A clutter-metrics simulator with counted failure cases and an
-abstention state. Synthetic scenes only; no human data; no claim about
-any person's vision.*
+ClearScene proves aggressive simplification backfires: at L3 clutter falls ~80% but the target is destroyed in 9 of 24 synthetic scenes.
 
-## Background and motivation
+A clutter-metrics simulator with counted failure cases and an abstention state. 9 of 24 describes this designed set of synthetic scenes and is not a real-world rate. No human data and no claim about any person's vision.
 
-Visual search is harder in crowded, unstructured displays for people
-with cerebral visual impairment (CVI), even when acuity is normal
-[3]. Naturalistic search tasks show sensitivity to set size, spacing,
-and clutter in CVI [4], and dorsal-stream dysfunction can constrict
-the effective attentional field as scene complexity rises [5].
-Crowding — flankers impairing target identification — is reported at
-roughly three times the magnitude in CVI compared with normal-vision
-adults [6].
+## Background
 
-That literature motivates scene simplification. But it also contains
-the warning this project is built around: algorithmic clutter metrics
-correlate with observed clutter yet not with visual fatigue in
-children with CVI (rs up to 0.51 for clutter; no correlation with
-fatigue), so a metric going down is not, by itself, evidence that
-anything got better for a person [2]. ClearScene therefore asks a
-narrower, measurable question:
+Vision science gives two reasons to measure clutter and target separately: feature congestion and edge density track how hard a display is to search (Rosenholtz et al., 2007), while crowding means nearby flankers can make an identifiable target unrecognizable, with critical spacing roughly half the target's eccentricity (Bouma, 1970; Pelli & Tillman, 2008) — so a simplification that improves a clutter score can still destroy the thing you were looking for, which is exactly the failure ClearScene's verdict refuses to hide [1][3][4].
 
-**On a labeled synthetic scene set, how much do clutter/crowding
-indices fall under simplification — and in how many scenes does
-simplification destroy the target signal while the clutter score
-improves?**
+Cerebral visual impairment (CVI) is one setting where clutter is studied. In a toy-box search task, the CVI group was less likely or slower to find the target, and did worse at both the smallest and largest spacing tested [7]. Another eye-tracking study found impaired search in the CVI group only, especially in crowded or unstructured displays, even with normal acuity [8]. A systematic review reports a magnitude of crowding effect in children with CVI about three times that of normal-vision adults [9]. These studies motivate the question; they do not validate these scenes.
 
-## Methodology
+The warning that shapes the design: in 72 children with CVI, algorithmic clutter metrics correlated with observed clutter (rs −0.30 to 0.51) but not with visual fatigue, and the authors conclude that algorithms alone may not fully capture environmental clutter [6]. So ClearScene reports metrics and abstains instead of claiming benefit.
 
-**Scenes.** 24 synthetic labeled scenes generated deterministically in
-code (seed 20261226): 12 standard cluttered scenes, 3 small-pale-target,
-3 posterize-risk (mid-tone target on mid-tone background), 3
-color-coded-target (distractors share the target's luminance, so hue is
-the only distinguishing signal), 3 dense-crowding. Provenance is the
-parameter table in `core.js`; there are no photographs, no patient
-images, and no external dataset.
+## Method
 
-**Simplification levels.** L1 (mild): drop 35% of distractors (lowest
-salience first), background texture −55%, hues pulled 30% toward the
-scene mean. L2 (moderate): drop 65%, texture −90%, hues pulled 60%,
-target enlarged 15%. L3 (aggressive): drop 85%, texture removed, hues
-fully flattened, luminance posterized asymmetrically (objects floor to
-a band, background ceils — a naive-thresholding pattern), and objects
-under 15px deleted as noise, target included.
+**Scenes.** 24 synthetic scenes generated in code (seed 20261226): 12 standard, 3 small-pale-target, 3 mid-tone (posterize risk), 3 color-coded-target and 3 dense-crowding. No photographs, patient images or external dataset. The last kinds were designed to expose specific failure mechanisms.
 
-**Metrics** (computed on the object model, formulas in the app):
-edge density = (Σ perimeter-proxy × complexity + texture edges) /
-area, in the clutter-metric lineage of Rosenholtz, Li & Nakano [1];
-feature-congestion-lite = 100 × √(var(luminance) + var(hue/360) +
-var(orientation/180)) — explicitly a lite proxy for the Rosenholtz
-original, which uses local covariance of color, contrast, and
-orientation [1][7]; crowding load = Σ 1/(1 + distance/60) over
-distractors, spacing-sensitive but not a fitted model; target signal =
-|target luminance − background luminance| + hue distance to nearest
-distractor / 360, zero if the target is erased.
+**Levels.** L1: background texture −55%, drop 35% of distractors (smallest size × contrast first), pull hues 30% toward the scene mean, halve orientation. L2: texture −90%, drop 65%, hues 60%, orientation quartered, target +15% size. L3: texture removed, drop 85%, hues fully flattened, orientation near zero, lightness posterized to thirds (objects round down, ground rounds up), and a target under 15px is deleted. The size rule applies to the target only.
 
-**Three-state verdict.** *Clearer (metrics)*: both clutter metrics
-fall ≥5% and target signal falls ≤10%. *Signal lost*: target erased,
-contrast inverted or zeroed, color identity flattened, or target
-signal falls >50%. *Abstain*: anything else — the model declines to
-call it. Simulated search time is deliberately omitted: no fitted
-parameters exist for these scenes, and an invented reaction-time
-number would be the kind of unmeasured claim this project argues
-against.
+**Metrics** on the object list, not on pixels:
 
-## Findings (exact, reproducible)
+- Edge density = (Σ 4 × size × complexity + texture edges) / scene area, in the edge-density lineage [1].
+- Congestion-lite (proxy) = 100 × √(var(lightness) + var(hue/360) + var(orientation/180)). The published Feature Congestion measure uses local covariance of color, contrast and orientation on image pixels [1][2].
+- Crowding load (proxy) = Σ over distractors of 1/(1 + distance/60). Spacing-sensitive and Bouma-motivated [3][4][5]; not a fitted model and not eccentricity-based.
+- Target signal (proxy) = |target lightness − ground lightness| + hue distance to the nearest distractor / 360; zero if the target is gone.
 
-24 scenes × 3 levels = 72 evaluations (`node scripts/run-experiment.js`,
-`results.json`):
+**Verdict, in order.** Signal lost if the target is erased, its contrast is inverted or zeroed, its hue identity is flattened, or its signal falls more than 50%. Clearer only if edge density and congestion-lite both fall at least 5% and target signal falls at most 10%. Otherwise abstain. Simulated search time is omitted because no parameters were fitted for these scenes.
+
+## Findings
+
+72 evaluations (`node scripts/run-experiment.js`, `results.json`):
 
 | Level | Edge density (mean) | FC-lite (mean) | Crowding (mean) | Clearer | Abstain | Signal lost |
 |---|---|---|---|---|---|---|
@@ -77,90 +37,36 @@ against.
 | L2 | 0.03245 → 0.01307 (−59.7%) | 41.38 → 18.26 (−55.9%) | 11.25 → 3.98 (−64.6%) | 20/24 | 4/24 | 0/24 |
 | L3 | 0.03245 → 0.00625 (−80.7%) | 41.38 → 10.35 (−75.0%) | 11.25 → 1.51 (−86.6%) | 15/24 | 0/24 | 9/24 |
 
-Three findings:
-
-1. **Aggressive simplification is a metrics trap.** L3 produces the
-   largest clutter reductions on every index (−80.7% edge density,
-   −75.0% FC-lite, −86.6% crowding) and simultaneously destroys the
-   target in 9 of 24 scenes (37.5%). A clutter-only dashboard ranks
-   L3 best; the verdict ranks it worst.
-2. **Failure has three distinct mechanisms**, each 3 of 24 at L3:
-   small pale targets erased by the under-15px noise rule;
-   mid-tone targets contrast-inverted by asymmetric posterization
-   (target–background contrast changes sign); color-coded targets
-   whose hue identity is flattened away (hue signal ≥0.197 before,
-   ≤0.02 after, in all three color-coded scenes).
-3. **Abstention concentrates exactly where theory predicts.**
-   All 6 abstentions are scenes where clutter fell but target signal
-   fell 11–24%: the three color-coded scenes at L2 (signal −20%,
-   −24%, −21%), two of them already at L1 (−11% each), and one
-   posterize-risk scene at L2 (−19%). Moderate simplification is
-   where "clearer" and "signal-eroding" overlap, and the honest
-   output there is *abstain*, not a forced label.
-
-A printable paper+phone proxy ships with the app (print the
-before/after pair, photograph at fixed distance) as a physical sanity
-check on contrast/spacing survival. It is ready to film; it has not
-been filmed, and no filmed result is claimed.
+1. **The best clutter scores come with the losses.** L3 has the largest reductions on every measure and is the only level that loses targets.
+2. **Three mechanisms, three scenes each:** small pale targets erased; mid-tone targets contrast-inverted; color-coded targets flattened in hue. Color variability matters for clutter and is captured by Feature Congestion but not by edge density [1].
+3. **Abstention.** All 6 abstentions (2 at L1, 4 at L2) are clutter falling while target signal fell 11–24%.
+4. **The score itself catches 3 of the 9.** In the inverted and flattened scenes the target-signal score holds or rises (0.083 to 0.333 on the grey key). Two rules mark them lost. Without the contrast rule the count would be 6.
+5. **Guidance by scene kind.** Standard and dense scenes are clearer through L3. Small-pale scenes pass L2. Mid-tone scenes pass L1. Color-coded scenes pass no level and go to a person. This is evidence about these scene kinds, 3 scenes for each risk kind.
 
 ## Rubric map
 
-- **Scientific Accuracy (30%)** — claims are limited to what the model
-  measures; the metrics-≠-fatigue limit from Van Hove et al. [2] is
-  stated in the app and here; lite/proxy metrics are labeled as such;
-  no human-performance number is reported or simulated.
-- **Innovation and Creativity (25%)** — the contribution is not another
-  simplification filter but a verdict grammar for simplification:
-  clearer / abstain / signal-lost, with failure mechanisms counted
-  (9/72) rather than hidden.
-- **Potential Impact (20%)** — educational/research: a reproducible
-  demonstration that clutter scores can improve while the needed
-  signal disappears, usable by students and designers reasoning about
-  accessible scene design. No individual benefit is claimed.
-- **Execution and Quality (15%)** — deterministic core shared by app
-  and tests; 14 automated tests (`node --test`) covering metric
-  movement, monotonicity, all three failure modes, abstention
-  triggers, and a banned-claim scan of the shipped copy; aggregate
-  table in the app recomputed live from the same core.
-- **Presentation (10%)** — before/after scenes, per-scene metric
-  table, clickable failure/abstention galleries, formulas, honesty
-  ledger, and references in one static page with no build step.
+- **Scientific accuracy (30%)**: each source supports one stated claim; proxies are labeled beside their formulas; disagreements between score and rule are shown.
+- **Innovation (25%)**: the interaction is the method; abstention, failure autopsies and a recorded review are part of the product.
+- **Impact (20%)**: a counted result with its baseline, and a guideline card a designer can take away. No individual benefit is claimed.
+- **Execution (15%)**: one core shared by eight pages and 39 tests; offline; reproducible.
+- **Presentation (10%)**: deep-linked pages and a two-minute tour.
 
 ## Limitations
 
-Synthetic object-model scenes are not photographs and not visual
-perception; metric formulas are proxies (FC-lite especially, incl. arithmetic rather than circular hue handling); scene
-kinds were designed to expose known failure mechanisms, so the 9/24
-L3 loss rate describes this labeled set, not any real-world frequency;
-nothing here speaks to any individual's vision, and the entry makes
-no screening or assessment claim. It is a distinct software
-simulator/metrics artifact with no hardware design or claim about any
-other project.
+Synthetic object-model scenes are not photographs and not perception. The metrics are proxies, with arithmetic rather than circular hue handling and uncalibrated lightness. Crowding load is zero once a target is erased; over the 21 L3 scenes that keep a target the crowding reduction is 84.7%. This is a software simulator with no hardware.
 
 ## AI disclosure
 
-Built with AI assistance (Muse) under Aaron Qin's direction from a
-Dec 21, 2026 evidence pack. All numbers are reproducible from the
-shipped code.
+The first build of the core and tests was made with Muse under Aaron Qin's direction. Claude rebuilt the interface, added tests and revised this text. A GPT-generated image was used only as art direction. All numbers are reproducible from the shipped code.
 
 ## References
 
-1. Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual
-   clutter. *Journal of Vision*, 7(2), 17. doi:10.1167/7.2.17.
-2. Van Hove et al. (2025). Clutter and visual fatigue in children with
-   cerebral visual impairment. PubMed 39918271. (Algorithmic clutter
-   metrics correlate with observed clutter, rs up to 0.51, but not
-   with visual fatigue.)
-3. Visual search in cerebral visual impairment in crowded /
-   unstructured displays (CVI n=22 vs ADHD/dyslexia/neurotypical).
-   ScienceDirect S0891422224000994.
-4. Naturalistic visual-search task in CVI (n=38 vs controls n=53; set
-   size 1–36; spacing manipulations). doi:10.1016/j.ridd.2022.104364.
-   *Bibliographic details flagged for re-verification before print
-   citation, per evidence pack.*
-5. Dorsal-stream dysfunction / simultanagnosia and scene complexity.
-   *Frontiers in Human Neuroscience* (2024).
-   doi:10.3389/fnhum.2024.1496811.
-6. Foveal crowding systematic review (CVI crowding magnitude ~3×
-   normal-vision adults). PubMed Health PMH0052729.
-7. Clutter-metric reviews: PMC13399066; PMC5778470.
+1. Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. *Journal of Vision*, 7(2), 17, 1–22. https://doi.org/10.1167/7.2.17 (PMID 18217832)
+2. Rosenholtz, R., Li, Y., Mansfield, J., & Jin, Z. (2005). Feature congestion: A measure of display clutter. *Proc. ACM CHI 2005*, 761–770. https://doi.org/10.1145/1054972.1055078
+3. Bouma, H. (1970). Interaction effects in parafoveal letter recognition. *Nature*, 226, 177–178. https://doi.org/10.1038/226177a0
+4. Pelli, D. G., & Tillman, K. A. (2008). The uncrowded window of object recognition. *Nature Neuroscience*, 11, 1129–1135. https://doi.org/10.1038/nn.2187
+5. Levi, D. M. (2008). Crowding, an essential bottleneck for object recognition: A mini-review. *Vision Research*, 48(5), 635–654. https://doi.org/10.1016/j.visres.2007.12.009
+6. Van Hove, C., Damiano, C., & Ben Itzhak, N. (2025). The relation between clutter and visual fatigue in children with cerebral visual impairment. *Ophthalmic & Physiological Optics*, 45(2), 514–541. https://doi.org/10.1111/opo.13447 (PMID 39918271)
+7. Zhang, X., Manley, C. E., Micheletti, S., Tesic, I., Bennett, C. R., Fazzi, E. M., & Merabet, L. B. (2022). Assessing visuospatial processing in cerebral visual impairment using a novel and naturalistic static visual search task. *Research in Developmental Disabilities*, 131, 104364. https://doi.org/10.1016/j.ridd.2022.104364 (PMID 36334401)
+8. Hokken, M. J., Stein, N., Pereira, R. R., Rours, I. G. I. J. G., Frens, M. A., van der Steen, J., Pel, J. J. M., & Kooiker, M. J. G. (2024). Eyes on CVI: Eye movements unveil distinct visual search patterns in cerebral visual impairment compared to ADHD, dyslexia, and neurotypical children. *Research in Developmental Disabilities*, 151, 104767. https://doi.org/10.1016/j.ridd.2024.104767 (PMID 38861794)
+9. Huurneman, B., Boonstra, F. N., Cox, R. F. A., Cillessen, A. H. N., & van Rens, G. (2012). A systematic review on 'foveal crowding' in visually impaired children and perceptual learning as a method to reduce crowding. *BMC Ophthalmology*, 12, 27. https://doi.org/10.1186/1471-2415-12-27 (PMID 22824242)

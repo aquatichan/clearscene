@@ -130,6 +130,9 @@
    * in adjacent mid bands.
    */
   function simplify(scene, level) {
+    if (level !== 0 && level !== 1 && level !== 2 && level !== 3) {
+      throw new RangeError('level must be 0, 1, 2 or 3, got ' + level);
+    }
     var s = cloneScene(scene);
     s.level = level;
     s.events = [];
@@ -176,6 +179,19 @@
     }
     s.objects = kept;
     return s;
+  }
+
+  /*
+   * The objects each level removes, as they looked one level earlier:
+   * peel(scene)[0] leaves at L1, [1] at L2, [2] at L3. Removal is nested
+   * (one salience order), so these plus the L3 survivors are the original.
+   */
+  function peel(scene) {
+    var states = [0, 1, 2, 3].map(function (level) { return simplify(scene, level); });
+    return [1, 2, 3].map(function (level) {
+      var kept = new Set(states[level].objects.map(function (o) { return o.id; }));
+      return states[level - 1].objects.filter(function (o) { return !kept.has(o.id); });
+    });
   }
 
   function hueSignedDelta(from, to) {
@@ -260,32 +276,34 @@
   function verdict(before, after, events) {
     events = events || [];
     if (!after.targetPresent || events.indexOf('target-erased') >= 0) {
-      return { state: 'signal-lost', reason: 'Target erased by simplification.' };
+      return { state: 'signal-lost', rule: 'erased', reason: 'Target erased by simplification.' };
     }
     if (events.indexOf('contrast-inverted') >= 0) {
-      return { state: 'signal-lost', reason: 'Target contrast inverted by posterization.' };
+      return { state: 'signal-lost', rule: 'polarity', reason: 'Target contrast inverted by posterization.' };
     }
     if (events.indexOf('contrast-zeroed') >= 0) {
-      return { state: 'signal-lost', reason: 'Target contrast zeroed by posterization.' };
+      return { state: 'signal-lost', rule: 'zeroed', reason: 'Target contrast zeroed by posterization.' };
     }
     if (before.hueSignal >= 0.10 && after.hueSignal <= 0.02) {
-      return { state: 'signal-lost', reason: 'Color identity flattened: hue separated the target from every distractor and is now gone.' };
+      return { state: 'signal-lost', rule: 'color', reason: 'Color identity flattened: hue separated the target from every distractor and is now gone.' };
     }
     var signalDrop = before.targetSignal > 0
       ? (before.targetSignal - after.targetSignal) / before.targetSignal : 0;
     if (signalDrop > 0.5) {
-      return { state: 'signal-lost', reason: 'Target signal fell ' + Math.round(signalDrop * 100) + '% (>50%).' };
+      return { state: 'signal-lost', rule: 'signal-drop', reason: 'Target signal fell ' + Math.round(signalDrop * 100) + '% (>50%).' };
     }
-    var edgeGain = (before.edgeDensity - after.edgeDensity) / before.edgeDensity;
-    var fcGain = (before.featureCongestionLite - after.featureCongestionLite) / before.featureCongestionLite;
+    var edgeGain = before.edgeDensity > 0
+      ? (before.edgeDensity - after.edgeDensity) / before.edgeDensity : 0;
+    var fcGain = before.featureCongestionLite > 0
+      ? (before.featureCongestionLite - after.featureCongestionLite) / before.featureCongestionLite : 0;
     if (edgeGain >= 0.05 && fcGain >= 0.05 && signalDrop <= 0.10) {
-      return { state: 'clearer', reason: 'Both clutter metrics fell >=5% and target signal was preserved (drop <=10%).' };
+      return { state: 'clearer', rule: 'clearer', reason: 'Both clutter metrics fell >=5% and target signal was preserved (drop <=10%).' };
     }
     var why = [];
     if (edgeGain < 0.05) why.push('edge-density gain ' + (edgeGain * 100).toFixed(1) + '% is marginal');
     if (fcGain < 0.05) why.push('feature-congestion-lite gain ' + (fcGain * 100).toFixed(1) + '% is marginal or negative');
     if (signalDrop > 0.10) why.push('target signal fell ' + Math.round(signalDrop * 100) + '%');
-    return { state: 'abstain', reason: 'Metrics disagree or gains are marginal: ' + why.join('; ') + '.' };
+    return { state: 'abstain', rule: 'abstain', reason: 'Metrics disagree or gains are marginal: ' + why.join('; ') + '.' };
   }
 
   function runExperiment() {
@@ -331,6 +349,7 @@
     WIDTH: W, HEIGHT: H,
     generateScenes: generateScenes,
     simplify: simplify,
+    peel: peel,
     computeMetrics: computeMetrics,
     verdict: verdict,
     runExperiment: runExperiment

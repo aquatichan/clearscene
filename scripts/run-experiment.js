@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const core = require('../core.js');
+const core = require('../src/lib/core.js');
 
 const r = core.runExperiment();
 const pct = (b, a) => Number(((b - a) / b * 100).toFixed(1));

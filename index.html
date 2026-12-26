@@ -1,211 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClearScene — a clutter-metrics simulator with failure cases</title>
-<link rel="stylesheet" href="styles.css">
+<title>ClearScene (synthetic)</title>
+<meta name="description" content="A clutter-metrics simulator on 24 synthetic scenes. Proxy metrics; no person measured.">
+<link rel="icon" href="src/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/styles/tokens.css">
+<link rel="stylesheet" href="src/styles/layout.css">
+<link rel="stylesheet" href="src/styles/pages.css">
 </head>
 <body>
-<header>
-  <p class="kicker">NeuroQuest · educational / research simulator</p>
-  <h1>ClearScene</h1>
-  <p class="lede">When does simplifying a busy scene stop helping the
-  <em>metrics</em> and start deleting the thing you were looking for?
-  ClearScene measures clutter on 24 synthetic labeled scenes at three
-  simplification levels — and refuses to call it when the metrics disagree.</p>
-  <p class="claim"><strong>Core claim, exactly:</strong> simplification
-  measurably reduces clutter/crowding indices on this labeled synthetic
-  set, and aggressive simplification destroys target signal in a
-  countable subset. Nothing here measures a person.</p>
+<button type="button" class="skip" id="skip">Skip to content</button>
+<header class="bar">
+  <a class="mark" href="#/mission">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l8 3v17l-8-3z"/><path d="M12 6l8 3v17l-8-3z"/></g><path d="M20 5l8 3v17l-8-3z" fill="currentColor"/><circle cx="24" cy="15" r="2.8" fill="#b4281a"/></svg>
+    ClearScene
+  </a>
+  <nav aria-label="Pages"><ol id="nav"></ol></nav>
+  <div class="tools">
+    <button type="button" id="tour-start">2-minute tour</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p class="honesty">Synthetic (computer-drawn) scenes, proxy (stand-in) measures, simulated changes, no person measured</p>
 </header>
 
-<main>
-<section aria-labelledby="loop-h"><h2 id="loop-h">Close the loop in 90 seconds</h2><table><caption>Claim, evidence, abstention, and falsifier — checkable on this page</caption><tbody><tr><th scope="row">Try this</th><td>Take one scene to L3. Clutter metrics fall furthest there — then check whether the target survived. In 9 of 24 scenes, it did not.</td></tr><tr><th scope="row">Evidence</th><td>L1: 22 clearer / 2 abstain / 0 signal-lost. L3: 15 / 0 / 9. Aggressive simplification wins every clutter metric and destroys the target in a countable subset.</td></tr><tr><th scope="row">We abstain when</th><td>Clutter falls but target signal falls 11–24%: verdict is abstain, not clearer. All 6 abstentions are exactly that disagreement.</td></tr><tr><th scope="row">Falsifier</th><td>Run <code>node scripts/run-experiment.js</code>. If L3 signal-lost is not 9/24, the headline claim dies. Synthetic scenes; nothing here measures a person.</td></tr></tbody></table></section>
+<p class="fail" id="fail" role="alert" hidden>The simulator could not start. Keep the whole src folder beside index.html and reload.</p>
+<noscript><p class="fail">ClearScene draws its synthetic scenes in the browser, so it needs JavaScript. The computed results are in results.json.</p></noscript>
 
-  <section aria-labelledby="try-h">
-    <h2 id="try-h">Try a scene</h2>
-    <div class="controls">
-      <label>Scene
-        <select id="scene-picker"></select>
-      </label>
-      <div class="levels" role="group" aria-label="Simplification level">
-        <button data-level="1">L1 mild</button>
-        <button data-level="2">L2 moderate</button>
-        <button data-level="3" class="active">L3 aggressive</button>
-      </div>
-      <label class="check"><input type="checkbox" id="reveal" checked>
-        Reveal target (dashed outline)</label>
-    </div>
-    <p id="scene-meta" class="meta"></p>
-    <div class="pair">
-      <figure>
-        <canvas id="before" width="640" height="400"></canvas>
-        <figcaption>Before — original synthetic scene</figcaption>
-      </figure>
-      <figure>
-        <canvas id="after" width="640" height="400"></canvas>
-        <figcaption id="after-cap">After — simplified</figcaption>
-      </figure>
-    </div>
-    <div id="verdict" class="verdict" role="status"></div>
-    <div class="table-scroll"><table id="metrics">
-      <caption>Before / after metrics for this scene (deterministic model, not pixels, not people)</caption>
-      <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </section>
+<main id="view" tabindex="-1"></main>
 
-  <section aria-labelledby="agg-h">
-    <h2 id="agg-h">All 24 scenes, counted</h2>
-    <p>Every number below is recomputed in your browser from the same
-    deterministic core the test suite runs (<code>core.js</code>, seed
-    20261226). 24 scenes × 3 levels = 72 evaluations.</p>
-    <div class="table-scroll"><table id="aggregate">
-      <thead><tr><th>Level</th><th>Mean edge density</th>
-      <th>Mean feature-congestion-lite</th><th>Mean crowding load</th>
-      <th>Clearer</th><th>Abstain</th><th>Signal lost</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-    <div id="verdict-chart" class="chart"></div>
-    <p class="takeaway">The pattern the verdict exists to catch: L3 wins
-    every clutter metric and loses the target in 9 of 24 scenes.
-    A dashboard that only showed clutter would call L3 the best level.</p>
-  </section>
+<div class="tour" id="tour" role="region" aria-label="2-minute tour" hidden>
+  <p id="tour-text" aria-live="polite"></p>
+  <div>
+    <button type="button" id="tour-back">Back</button>
+    <button type="button" id="tour-pause">Pause</button>
+    <button type="button" id="tour-next">Next</button>
+    <button type="button" id="tour-end">End tour</button>
+  </div>
+</div>
 
-  <section aria-labelledby="fail-h">
-    <h2 id="fail-h">Failure cases (real model outcomes)</h2>
-    <p>Three distinct ways simplification removes needed signal, each
-    produced by the transform rules — click to load the scene at L3:</p>
-    <ul id="failures"></ul>
-    <h3>Abstentions</h3>
-    <p>Where clutter metrics and target signal disagree, the model
-    abstains instead of guessing:</p>
-    <ul id="abstentions"></ul>
-  </section>
-
-  <section aria-labelledby="how-h">
-    <h2 id="how-h">How the metrics work</h2>
-    <ul class="formulas">
-      <li><strong>Edge density</strong> = (Σ perimeter-proxy × complexity
-        + background texture edges) / scene area. Clutter-metric lineage:
-        Rosenholtz, Li &amp; Nakano (2007).</li>
-      <li><strong>Feature-congestion-lite</strong> =
-        100 × √(var(luminance) + var(hue/360) + var(orientation/180)).
-        Explicitly a <em>lite proxy</em>: the Rosenholtz original uses
-        local covariance of color, contrast and orientation. This keeps
-        the "variety of features present" idea in closed form and is
-        labeled lite everywhere it appears.</li>
-      <li><strong>Crowding load</strong> = Σ over distractors of
-        1 / (1 + distance/60). Nearby distractors weigh most;
-        spacing-sensitive in the spirit of Bouma-style critical spacing,
-        but a proxy, not a fitted model.</li>
-      <li><strong>Target signal</strong> = |target luminance − background
-        luminance| + hue distance to nearest distractor / 360. Zero if
-        the target was erased. This is the term simplification can
-        destroy while clutter scores improve.</li>
-      <li><strong>Verdict</strong> — <em>Clearer (metrics)</em>: both
-        clutter metrics fall ≥5% and target signal falls ≤10%.
-        <em>Signal lost</em>: target erased, contrast inverted/zeroed,
-        color identity flattened, or signal falls &gt;50%.
-        <em>Abstain</em>: anything else.</li>
-    </ul>
-    <p>Simplification levels: L1 drops 35% of distractors (lowest
-    salience first), cuts background texture 55%, pulls hues 30% toward
-    the scene mean. L2 drops 65%, texture −90%, hues pulled 60%, target
-    enlarged 15%. L3 drops 85%, removes texture, flattens hues fully,
-    posterizes luminance asymmetrically (objects floor to a band,
-    background ceils — the naive-thresholding failure), and deletes
-    objects under 15px as "noise", target included.</p>
-    <p><strong>Simulated search time: deliberately omitted.</strong>
-    We have no fitted parameters for these synthetic scenes, and
-    inventing a reaction-time number would be exactly the kind of
-    unmeasured claim this project argues against.</p>
-  </section>
-
-  <section aria-labelledby="proxy-h" class="proxy">
-    <h2 id="proxy-h">Paper + phone tangible proxy (ready to film, not filmed)</h2>
-    <p>To keep the simulator honest against the physical world, the
-    floor entry ships a printable proxy: print this page (the print
-    stylesheet isolates the before/after pair), lay the two scene cards
-    side by side, and photograph them with a phone at a fixed distance
-    and angle. The photo is a check that the printed contrast and
-    spacing survive paper and camera — it is <strong>not</strong>
-    evidence about any person's vision, and no filmed result is claimed
-    in this entry because none was recorded.</p>
-    <ol>
-      <li>Pick a failure case above (e.g. "Grey key on grey mat", L3).</li>
-      <li>Print; keep the target reveal off for the physical copy.</li>
-      <li>Phone photo, same distance/lighting for before and after.</li>
-      <li>Compare: is the target still findable in the after card?
-        Record yes/no next to the model's verdict. Disagreement is a
-        finding, not an embarrassment.</li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="ledger-h">
-    <h2 id="ledger-h">Honesty ledger</h2>
-    <ul>
-      <li><strong>Synthetic only.</strong> All 24 scenes are generated in
-        code from stated parameters (seed 20261226). No photographs, no
-        patient images, no external dataset, no human-subjects data.</li>
-      <li><strong>Metrics ≠ people.</strong> Published work finds
-        algorithmic clutter metrics correlate with observed clutter but
-        not with visual fatigue in children with cerebral visual
-        impairment (Van Hove et al., 2025) — a clinician is still
-        required. ClearScene inherits that limit in full.</li>
-      <li><strong>Lite means lite.</strong> Feature-congestion-lite is a
-        closed-form proxy, not the Rosenholtz implementation; crowding
-        load is spacing-inspired, not fitted. Hue handling is arithmetic,
-        not circular (mean-hue pull, linear hue variance) — a stated
-        simplification of the synthetic transform, not color science.</li>
-      <li><strong>Failure cases are the point.</strong> 9 of 72
-        evaluations lose the target, all at L3. They are reported in the
-        headline counts, not footnoted away.</li>
-      <li><strong>No clinical claim.</strong> This is an educational /
-        research simulator. It does not assess, screen for, or say
-        anything about any individual's vision.</li>
-      <li><strong>Distinct artifact.</strong> ClearScene is a software
-        simulator and metrics exercise. It is not a headset, contains no
-        hardware design, and claims nothing about any other project.</li>
-      <li><strong>AI disclosure.</strong> Built with AI assistance
-        (Muse) under human direction; all numbers are reproducible by
-        running <code>node --test</code> and
-        <code>node scripts/run-experiment.js</code>.</li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="refs-h">
-    <h2 id="refs-h">References</h2>
-    <ol class="refs">
-      <li>Rosenholtz, R., Li, Y., &amp; Nakano, L. (2007). Measuring
-        visual clutter. <em>Journal of Vision</em>, 7(2), 17.
-        doi:10.1167/7.2.17 — feature congestion / clutter-metric lineage.</li>
-      <li>Van Hove et al. (2025). Clutter and visual fatigue in children
-        with cerebral visual impairment. PubMed 39918271 — algorithmic
-        clutter metrics correlate with observed clutter (rs up to 0.51)
-        but not fatigue.</li>
-      <li>Visual search in cerebral visual impairment, crowded /
-        unstructured displays (CVI n=22 vs ADHD/dyslexia/neurotypical).
-        <em>Research in Developmental Disabilities</em> lineage,
-        ScienceDirect S0891422224000994.</li>
-      <li>Naturalistic visual-search task in CVI (n=38 vs controls n=53;
-        set size 1–36; spacing manipulations). doi:10.1016/j.ridd.2022.104364
-        (bibliographic details to re-verify before citation in print).</li>
-      <li>Dorsal-stream dysfunction / simultanagnosia and scene
-        complexity. <em>Frontiers in Human Neuroscience</em> (2024),
-        doi:10.3389/fnhum.2024.1496811.</li>
-      <li>Foveal crowding systematic review (CVI crowding magnitude
-        ~3× normal-vision adults). PubMed Health PMH0052729.</li>
-      <li>Clutter-metric reviews: PMC13399066; PMC5778470.</li>
-    </ol>
-  </section>
-</main>
-<footer>
-  <p>ClearScene floor entry · synthetic scenes, deterministic core,
-  three-state verdict · run <code>node --test</code> to verify.</p>
-</footer>
-<script src="core.js"></script>
-<script src="app.js"></script>
+<script src="src/lib/core.js"></script>
+<script src="src/lib/analysis.js"></script>
+<script src="src/lib/route.js"></script>
+<script src="src/lib/refs.js"></script>
+<script src="src/store.js"></script>
+<script src="src/components/ui.js"></script>
+<script src="src/components/scene.js"></script>
+<script src="src/components/tour.js"></script>
+<script src="src/pages/mission.js"></script>
+<script src="src/pages/own.js"></script>
+<script src="src/pages/lab.js"></script>
+<script src="src/pages/gallery.js"></script>
+<script src="src/pages/tradeoff.js"></script>
+<script src="src/pages/failures.js"></script>
+<script src="src/pages/method.js"></script>
+<script src="src/pages/export.js"></script>
+<script src="src/main.js"></script>
 </body>
 </html>
