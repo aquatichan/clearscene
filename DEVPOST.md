@@ -20,7 +20,7 @@ ClearScene draws 24 everyday-style scenes, each with one circled target, and sim
 
 - **Start.** Drag a slider and watch a coin disappear along with the clutter. Two more buttons show a red pen blending in and a grey key flipping from lighter than its background to darker.
 - **Check yours.** Load your own original and simplified pictures, circle what must be found, then compare them side by side, close up and without color. A seven-step checklist follows. Pictures stay in your browser tab. They get no score, because our measures have not been tested on photographs.
-- **Try a scene.** Peel one scene level by level and see exactly which objects each step removed. For the coin at Strong, outlines fall 84.1% and the target score goes from 0.131 to zero.
+- **Try a scene.** Peel one scene level by level and see exactly which objects each step removed. For the coin at Strong, outlines fall 84.1% and the target score goes from 0.131 to zero (open "Numbers and notes" to see them).
 - **All scenes** and **Chart.** All 24 at once, or every scene at every strength on one grid.
 - **What gets lost**, **How it works** and **Checklist.** The nine losses before and after, every formula and source, and a printable card.
 
