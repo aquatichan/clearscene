@@ -4,6 +4,8 @@ Simplify a picture too far and you can lose the thing you were looking for.
 
 We drew 9 scenes to test three ways it happens: the thing is deleted, blends in, or flips shade. All 9 lost it at the strongest setting, and our three rules flag none of the other 15. Not flagged does not mean easy to find: in all 15, at least two other shapes end up the same shade and color as the target. So 9 of 24 describes this designed set of synthetic scenes and is not a real-world rate.
 
+**Try it:** https://clearscene.vercel.app
+
 ## What it is
 
 Cerebral visual impairment (CVI) is a vision problem that starts in the brain. People who prepare pictures for someone with CVI often remove clutter. ClearScene is a small browser simulator that asks whether the thing to find survived that. It draws 24 scenes, simplifies each at three strengths, and marks each result as kept, unsure or lost. It ends with a checklist a teacher or parent can apply to their own picture. You can also load your own original and simplified pictures, mark what needs to be found, compare them side by side, close up and without color, and go through the checklist. The pictures stay in the browser tab. No score is given for them, because the measures have not been tested on photographs. It has not been tested with people.

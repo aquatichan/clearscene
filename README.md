@@ -8,6 +8,7 @@ Simplify a picture too far and you can lose the thing you were looking for.
 
 ## Run it
 
+- **Live:** https://clearscene.vercel.app
 - **App:** open `index.html` in a browser. No build step, no server, no network, no keys.
 - **Tests:** `node --test` (40 tests).
 - **Numbers:** `node scripts/run-experiment.js` rewrites `results.json`.
