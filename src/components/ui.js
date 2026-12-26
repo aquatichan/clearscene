@@ -29,7 +29,7 @@
       means[0].map(function (m, k) {
         return row(m.name + '<small>' + m.hint + '</small>', means.map(function (x) { return '\u2212' + x[k].cut + '%'; }));
       }).join('') +
-      [['clearer', 'Less cluttered, target kept (scenes of 24)'], ['abstain', 'Unsure, a person should check (abstain)'], ['lost', 'Target lost (scenes of 24)']].map(function (v) {
+      [['clearer', 'Less cluttered, not flagged (scenes of 24)'], ['abstain', 'Unsure, a person should check (abstain)'], ['lost', 'Target lost (scenes of 24)']].map(function (v) {
         return row(v[1], counts.map(function (c) { return c[v[0]]; }));
       }).join('') + '</tbody></table>';
   }

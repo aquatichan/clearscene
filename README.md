@@ -9,7 +9,7 @@ Simplify a picture too far and you can lose the thing you were looking for.
 ## Run it
 
 - **App:** open `index.html` in a browser. No build step, no server, no network, no keys.
-- **Tests:** `node --test` (39 tests).
+- **Tests:** `node --test` (40 tests).
 - **Numbers:** `node scripts/run-experiment.js` rewrites `results.json`.
 - **Static hosting:** upload the folder as it is.
 
@@ -60,6 +60,7 @@ Plain scripts rather than ES modules, so the page also opens straight from disk.
 
 ## Limits
 
+- **Not flagged is not the same as easy to find.** At strong, in all 15 unflagged scenes at least two other shapes end up the same shade and color as the target.
 - **The set is built to fail in known ways.** 9 of 24 is not a real-world rate.
 - **The score misses 6 of the 9.** In those scenes the target-signal score holds or rises, and two rules (contrast inverted, hue identity flattened) mark them lost. Without the contrast rule the count would be 6.
 - **Erasure flatters crowding.** Over the 21 scenes that keep a target, the L3 crowding reduction is 84.7%, not 86.6%.

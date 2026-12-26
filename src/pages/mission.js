@@ -13,7 +13,7 @@
   var LOST = {
     erased: 'Target lost: it was deleted along with the clutter. The dashed circle shows where it was.',
     color: 'Target lost: it now has the same shade and color as everything around it.',
-    polarity: 'Counted as lost: it flipped from lighter than its background to darker. You may still spot it, so this one is a judgement call.'
+    polarity: 'Counted as lost: it flipped from lighter than its background to darker. It is now the only shape of its shade, so this one is a judgement call.'
   };
 
   CS.pages.mission = function (view, app) {
@@ -22,7 +22,7 @@
         '<p class="intro">Cerebral visual impairment (CVI) is a vision problem that starts in the brain. ' +
           'ClearScene is for people who declutter pictures for someone with CVI: it checks whether the thing to find survived. Not tested with people.</p>' +
         '<h1 class="anchor" tabindex="-1">' + ANCHOR + '</h1>' +
-        '<p class="explain">We drew 9 scenes to test three ways it happens: the thing is deleted, blends in, or flips shade. All 9 lost it at the strongest setting; the other 15 scenes kept it. ' +
+        '<p class="explain">We drew 9 scenes to test three ways it happens: the thing is deleted, blends in, or flips shade. All 9 lost it at the strongest setting; our rules flag none of the other 15, though in those the target now looks like other shapes. ' +
           'So 9 of 24 is how this set was designed, not a real-world rate.</p>' +
         '<div class="pair">' +
           '<figure><canvas id="was" width="640" height="400" role="img"></canvas><figcaption>Before</figcaption></figure>' +

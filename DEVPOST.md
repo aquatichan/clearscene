@@ -2,7 +2,7 @@
 
 Simplify a picture too far and you can lose the thing you were looking for.
 
-We drew 9 scenes to test three ways it happens: the thing is deleted, blends in, or flips shade. All 9 lost it at the strongest setting, and the other 15 scenes kept it. So 9 of 24 describes this designed set of synthetic scenes and is not a real-world rate.
+We drew 9 scenes to test three ways it happens: the thing is deleted, blends in, or flips shade. All 9 lost it at the strongest setting, and our three rules flag none of the other 15. Not flagged does not mean easy to find: in all 15, at least two other shapes end up the same shade and color as the target. So 9 of 24 describes this designed set of synthetic scenes and is not a real-world rate.
 
 ## What it is
 
@@ -28,13 +28,13 @@ The nine losses:
 
 - **Deleted (3).** A small, pale target falls under a 15px noise rule.
 - **Blends in (3).** Every object ends up the same shade and color as the target.
-- **Flipped (3).** A mid-tone target goes from lighter than its background to darker. This is a judgement call: it is probably still easy to see, and without the rule the count is 6.
+- **Flipped (3).** A mid-tone target goes from lighter than its background to darker. This is a judgement call: each is then the only shape of its shade, so it may even be easier to find. Without the rule the count is 6.
 
 In 6 of the 9 our own "stands out" score goes up, so two explicit rules mark them lost. The measures are proxies, computed on an object list and not on pixels. No person was measured and no benefit is claimed. Over the 21 scenes that keep a target, the L3 crowding reduction is 84.7%.
 
 ## Innovation
 
-Most clutter measures ask how busy a picture is. ClearScene asks a second question at the same time: can you still find the thing? It shows each removed layer, and it says "unsure" when the two answers disagree.
+Most clutter measures ask how busy a picture is. ClearScene asks a second question at the same time: can you still find the thing? Tools that score clutter on real images already exist, such as the visual-clutter Python package (https://github.com/kargaranamir/visual-clutter); ClearScene is about checking the target, not about a better score. It shows each removed layer, and it says "unsure" when the two answers disagree.
 
 ## Impact
 
@@ -42,7 +42,7 @@ The intended users are teachers, therapists and families who adapt materials. It
 
 ## Execution
 
-Plain JavaScript, canvas and CSS. No build step, no network. Scenes come from a parameter table with seed 20261226. The app and 39 automated tests share one core file. Every control was reached by keyboard in an automated Tab pass, and pages were checked at 1440, 375 and 320px.
+Plain JavaScript, canvas and CSS. No build step, no network. Scenes come from a parameter table with seed 20261226. The app and 40 automated tests share one core file. Every control was reached by keyboard in an automated Tab pass, and pages were checked at 1440, 375 and 320px.
 
 ## Presentation
 
@@ -58,8 +58,11 @@ The first build of the core and its tests was made with Muse. Claude rebuilt the
 
 ## References
 
-1. Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. *Journal of Vision*, 7(2), 17, 1–22. https://doi.org/10.1167/7.2.17
+- Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. Journal of Vision, 7(2), 17, 1–22. https://doi.org/10.1167/7.2.17
+- Van Hove, C., Damiano, C., & Ben Itzhak, N. (2025). The relation between clutter and visual fatigue in children with cerebral visual impairment. Ophthalmic & Physiological Optics, 45(2), 514–541. https://doi.org/10.1111/opo.13447
+- Manley, C. E., Bennett, C. R., & Merabet, L. B. (2022). Assessing higher-order visual processing in cerebral visual impairment using naturalistic virtual-reality-based visual search tasks. Children, 9(8), 1114. https://doi.org/10.3390/children9081114
+- Walter, K., Manley, C. E., Bex, P. J., & Merabet, L. B. (2024). Visual search patterns during exploration of naturalistic scenes are driven by saliency cues in individuals with cerebral visual impairment. Scientific Reports, 14, 3074. A correction was published the same year. https://doi.org/10.1038/s41598-024-53642-8
 
-The full list is on the How it works page.
+The full numbered list is in `writeup.md` and on the How it works page.
 
 Typefaces: Bricolage Grotesque and IBM Plex Mono, SIL Open Font License.

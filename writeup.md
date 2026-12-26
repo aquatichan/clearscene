@@ -1,16 +1,16 @@
 # ClearScene: when simplification deletes the target
 
-ClearScene proves aggressive simplification backfires: at L3 clutter falls ~80% but the target is destroyed in 9 of 24 synthetic scenes.
+Simplify a picture too far and you can lose the thing you were looking for.
 
-A clutter-metrics simulator with counted failure cases and an abstention state. 9 of 24 describes this designed set of synthetic scenes and is not a real-world rate. No human data and no claim about any person's vision.
+ClearScene is a small simulator that draws 24 synthetic scenes, simplifies each at three strengths and checks whether the thing to find survived. We built 9 of the scenes to test three ways it can be lost: deleted, blending in, or flipping shade. All 9 lost it at the strongest setting and our three rules flag none of the other 15. So 9 of 24 describes this designed set and is not a real-world rate. No person was measured and no claim is made about any person's vision.
 
 ## Background
 
-Vision science gives two reasons to measure clutter and target separately: feature congestion and edge density track how hard a display is to search (Rosenholtz et al., 2007), while crowding means nearby flankers can make an identifiable target unrecognizable, with critical spacing roughly half the target's eccentricity (Bouma, 1970; Pelli & Tillman, 2008) — so a simplification that improves a clutter score can still destroy the thing you were looking for, which is exactly the failure ClearScene's verdict refuses to hide [1][3][4].
+Cerebral visual impairment (CVI) is a vision problem that starts in the brain, and one setting where clutter is studied. People with CVI showed impaired visual search in virtual-reality tasks, with a trend of worsening as demand rose [10], and their search of natural scenes was driven mainly by image salience [11]. In a toy-box search task the CVI group did worse at both the smallest and the largest spacing tested [7]. An eye-tracking study found search more impaired in the CVI group than in ADHD, dyslexia and neurotypical groups, especially in crowded or unstructured displays [8]. A systematic review reports a crowding effect in children with CVI about three times that of adults with normal vision [9]. These studies motivate the question; they do not validate these scenes.
 
-Cerebral visual impairment (CVI) is one setting where clutter is studied. In a toy-box search task, the CVI group was less likely or slower to find the target, and did worse at both the smallest and largest spacing tested [7]. Another eye-tracking study found impaired search in the CVI group only, especially in crowded or unstructured displays, even with normal acuity [8]. A systematic review reports a magnitude of crowding effect in children with CVI about three times that of normal-vision adults [9]. These studies motivate the question; they do not validate these scenes.
+Two ideas from vision science are why clutter and the target are measured separately. Feature Congestion and Edge Density measure how cluttered a display is and relate to search performance [1][2]. Crowding means an object that can be identified alone can become unrecognizable among close flankers, with critical spacing of roughly half its eccentricity [3][4][5]. A lower clutter score therefore does not show that the target is still usable.
 
-The warning that shapes the design: in 72 children with CVI, algorithmic clutter metrics correlated with observed clutter (rs −0.30 to 0.51) but not with visual fatigue, and the authors conclude that algorithms alone may not fully capture environmental clutter [6]. So ClearScene reports metrics and abstains instead of claiming benefit.
+In 72 children with CVI, some algorithmic clutter metrics correlated with observed clutter (rs −0.30 to 0.51) and none with visual fatigue, and the authors conclude that algorithms alone may not fully capture environmental clutter [6]. So ClearScene reports its measures and says "unsure" instead of claiming benefit.
 
 ## Method
 
@@ -41,17 +41,19 @@ The warning that shapes the design: in 72 children with CVI, algorithmic clutter
 2. **Three mechanisms, three scenes each:** small pale targets erased; mid-tone targets contrast-inverted; color-coded targets flattened in hue. Color variability matters for clutter and is captured by Feature Congestion but not by edge density [1].
 3. **Abstention.** All 6 abstentions (2 at L1, 4 at L2) are clutter falling while target signal fell 11–24%.
 4. **The score itself catches 3 of the 9.** In the inverted and flattened scenes the target-signal score holds or rises (0.083 to 0.333 on the grey key). Two rules mark them lost. Without the contrast rule the count would be 6.
-5. **Guidance by scene kind.** Standard and dense scenes are clearer through L3. Small-pale scenes pass L2. Mid-tone scenes pass L1. Color-coded scenes pass no level and go to a person. This is evidence about these scene kinds, 3 scenes for each risk kind.
+5. **Guidance by scene kind.** By these measures, standard and dense scenes are clearer through L3 (see the first limitation below). Small-pale scenes pass L2. Mid-tone scenes pass L1. Color-coded scenes pass no level and go to a person. This is evidence about these scene kinds, 3 scenes for each risk kind.
 
 ## Rubric map
 
 - **Scientific accuracy (30%)**: each source supports one stated claim; proxies are labeled beside their formulas; disagreements between score and rule are shown.
 - **Innovation (25%)**: the interaction is the method; abstention, failure autopsies and a recorded review are part of the product.
 - **Impact (20%)**: a counted result with its baseline, and a guideline card a designer can take away. No individual benefit is claimed.
-- **Execution (15%)**: one core shared by eight pages and 39 tests; offline; reproducible.
+- **Execution (15%)**: one core shared by eight pages and 40 tests; offline; reproducible.
 - **Presentation (10%)**: deep-linked pages and a two-minute tour.
 
 ## Limitations
+
+"Not flagged" is not the same as easy to find. At L3 hues are flattened to one, and in all 15 unflagged scenes at least two other shapes end up the same shade and color as the target. The blends-in rule fires only where color alone separated the target beforehand. Tools that compute clutter on real images already exist, such as the visual-clutter Python package (https://github.com/kargaranamir/visual-clutter).
 
 Synthetic object-model scenes are not photographs and not perception. The metrics are proxies, with arithmetic rather than circular hue handling and uncalibrated lightness. Crowding load is zero once a target is erased; over the 21 L3 scenes that keep a target the crowding reduction is 84.7%. This is a software simulator with no hardware.
 
@@ -61,12 +63,16 @@ The first build of the core and tests was made with Muse under Aaron Qin's direc
 
 ## References
 
-1. Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. *Journal of Vision*, 7(2), 17, 1–22. https://doi.org/10.1167/7.2.17 (PMID 18217832)
-2. Rosenholtz, R., Li, Y., Mansfield, J., & Jin, Z. (2005). Feature congestion: A measure of display clutter. *Proc. ACM CHI 2005*, 761–770. https://doi.org/10.1145/1054972.1055078
-3. Bouma, H. (1970). Interaction effects in parafoveal letter recognition. *Nature*, 226, 177–178. https://doi.org/10.1038/226177a0
-4. Pelli, D. G., & Tillman, K. A. (2008). The uncrowded window of object recognition. *Nature Neuroscience*, 11, 1129–1135. https://doi.org/10.1038/nn.2187
-5. Levi, D. M. (2008). Crowding, an essential bottleneck for object recognition: A mini-review. *Vision Research*, 48(5), 635–654. https://doi.org/10.1016/j.visres.2007.12.009
-6. Van Hove, C., Damiano, C., & Ben Itzhak, N. (2025). The relation between clutter and visual fatigue in children with cerebral visual impairment. *Ophthalmic & Physiological Optics*, 45(2), 514–541. https://doi.org/10.1111/opo.13447 (PMID 39918271)
-7. Zhang, X., Manley, C. E., Micheletti, S., Tesic, I., Bennett, C. R., Fazzi, E. M., & Merabet, L. B. (2022). Assessing visuospatial processing in cerebral visual impairment using a novel and naturalistic static visual search task. *Research in Developmental Disabilities*, 131, 104364. https://doi.org/10.1016/j.ridd.2022.104364 (PMID 36334401)
-8. Hokken, M. J., Stein, N., Pereira, R. R., Rours, I. G. I. J. G., Frens, M. A., van der Steen, J., Pel, J. J. M., & Kooiker, M. J. G. (2024). Eyes on CVI: Eye movements unveil distinct visual search patterns in cerebral visual impairment compared to ADHD, dyslexia, and neurotypical children. *Research in Developmental Disabilities*, 151, 104767. https://doi.org/10.1016/j.ridd.2024.104767 (PMID 38861794)
-9. Huurneman, B., Boonstra, F. N., Cox, R. F. A., Cillessen, A. H. N., & van Rens, G. (2012). A systematic review on 'foveal crowding' in visually impaired children and perceptual learning as a method to reduce crowding. *BMC Ophthalmology*, 12, 27. https://doi.org/10.1186/1471-2415-12-27 (PMID 22824242)
+The same numbered list appears on the How it works page.
+
+1. Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. Journal of Vision, 7(2), 17, 1–22. https://doi.org/10.1167/7.2.17 (PMID 18217832)
+2. Rosenholtz, R., Li, Y., Mansfield, J., & Jin, Z. (2005). Feature congestion: A measure of display clutter. Proc. ACM CHI 2005, 761–770. https://doi.org/10.1145/1054972.1055078
+3. Bouma, H. (1970). Interaction effects in parafoveal letter recognition. Nature, 226, 177–178. https://doi.org/10.1038/226177a0
+4. Pelli, D. G., & Tillman, K. A. (2008). The uncrowded window of object recognition. Nature Neuroscience, 11, 1129–1135. https://doi.org/10.1038/nn.2187
+5. Levi, D. M. (2008). Crowding, an essential bottleneck for object recognition: A mini-review. Vision Research, 48(5), 635–654. https://doi.org/10.1016/j.visres.2007.12.009
+6. Van Hove, C., Damiano, C., & Ben Itzhak, N. (2025). The relation between clutter and visual fatigue in children with cerebral visual impairment. Ophthalmic & Physiological Optics, 45(2), 514–541. https://doi.org/10.1111/opo.13447 (PMID 39918271)
+7. Zhang, X., Manley, C. E., Micheletti, S., Tesic, I., Bennett, C. R., Fazzi, E. M., & Merabet, L. B. (2022). Assessing visuospatial processing in cerebral visual impairment using a novel and naturalistic static visual search task. Research in Developmental Disabilities, 131, 104364. https://doi.org/10.1016/j.ridd.2022.104364 (PMID 36334401)
+8. Hokken, M. J., Stein, N., Pereira, R. R., Rours, I. G. I. J. G., Frens, M. A., van der Steen, J., Pel, J. J. M., & Kooiker, M. J. G. (2024). Eyes on CVI: Eye movements unveil distinct visual search patterns in cerebral visual impairment compared to ADHD, dyslexia, and neurotypical children. Research in Developmental Disabilities, 151, 104767. https://doi.org/10.1016/j.ridd.2024.104767 (PMID 38861794)
+9. Huurneman, B., Boonstra, F. N., Cox, R. F. A., Cillessen, A. H. N., & van Rens, G. (2012). A systematic review on ‘foveal crowding’ in visually impaired children and perceptual learning as a method to reduce crowding. BMC Ophthalmology, 12, 27. https://doi.org/10.1186/1471-2415-12-27 (PMID 22824242)
+10. Manley, C. E., Bennett, C. R., & Merabet, L. B. (2022). Assessing higher-order visual processing in cerebral visual impairment using naturalistic virtual-reality-based visual search tasks. Children, 9(8), 1114. https://doi.org/10.3390/children9081114
+11. Walter, K., Manley, C. E., Bex, P. J., & Merabet, L. B. (2024). Visual search patterns during exploration of naturalistic scenes are driven by saliency cues in individuals with cerebral visual impairment. Scientific Reports, 14, 3074. A correction was published the same year. https://doi.org/10.1038/s41598-024-53642-8

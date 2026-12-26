@@ -15,7 +15,7 @@
       text: 'All 24 at L3: 15 less cluttered, 0 unsure, 9 target lost. L1 is 22, 2, 0 and L2 is 20, 4, 0.',
       acts: [[14, { level: 3, filter: 'signal-lost' }]] },
     { secs: 25, page: 'tradeoff', params: {},
-      text: 'Read across a row: clutter falls at every step, and targets are lost only at the last, in the nine scenes built to fail.' },
+      text: 'Read across a row: average clutter falls at every step, and targets are flagged lost only at the last, in the nine scenes built to fail.' },
     { secs: 10, page: 'export', params: {},
       text: 'The take-away: a checklist for your own picture, and the limits.' }
   ];

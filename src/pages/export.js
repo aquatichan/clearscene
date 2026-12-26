@@ -40,7 +40,7 @@
           '<h1 tabindex="-1">Checklist: did your picture keep what matters?</h1>' +
           '<p>Use this on a picture or worksheet you have simplified. It is a check on the picture, not advice about a person.</p>' +
           '<ul class="checklist">' + A.CHECKLIST.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' +
-          '<h2>Strongest setting that kept the target, scene by scene</h2>' +
+          '<h2>Strongest setting with no target flag, scene by scene</h2>' +
           '<p>From the 24 drawn scenes. \u201cNone\u201d means even light simplifying left it unsure.</p>' +
           '<ul class="passes">' + A.scenes.map(function (_, i) {
             var p = A.passLevel(i);
@@ -48,11 +48,11 @@
           }).join('') + '</ul>' +
           '<p>' + art.scope + '</p>' +
           '<h2>The level each scene kind passes</h2>' +
-          '<div class="scroll"><table class="left kinds"><caption>Each cell counts scenes of that kind at strength L1, L2 or L3. A kind passes a level only if every scene is less cluttered with its target kept.</caption>' +
+          '<div class="scroll"><table class="left kinds"><caption>Each cell counts scenes of that kind at strength L1, L2 or L3. A kind passes a level only if every scene is less cluttered and unflagged.</caption>' +
           '<thead><tr><th>Scene kind</th><th>Scenes</th><th>L1</th><th>L2</th><th>L3</th><th>Guidance</th></tr></thead><tbody>' +
           art.kinds.map(function (k) {
             return '<tr><th scope="row">' + k.name + '</th><td data-label="Scenes">' + k.scenes + '</td>' + k.byLevel.map(function (c, l) {
-              return '<td data-label="L' + (l + 1) + '"' + (c.lost ? ' class="bad"' : '') + '>' + [[c.clearer, 'kept'], [c.abstain, 'unsure'], [c.lost, 'lost']].filter(function (x) { return x[0]; })
+              return '<td data-label="L' + (l + 1) + '"' + (c.lost ? ' class="bad"' : '') + '>' + [[c.clearer, 'not flagged'], [c.abstain, 'unsure'], [c.lost, 'lost']].filter(function (x) { return x[0]; })
                 .map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') + '</td>';
             }).join('') + '<td class="guide">' + k.guidance + '</td></tr>';
           }).join('') + '</tbody></table></div>' +

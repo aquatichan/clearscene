@@ -396,6 +396,19 @@ test('banned decoration stays out of the UI', () => {
   }
 });
 
+test('stated limit: every unflagged scene has look-alikes of the target at L3', () => {
+  let n = 0;
+  core.generateScenes().forEach(scene => {
+    const after = core.simplify(scene, 3);
+    if (core.verdict(core.computeMetrics(scene), core.computeMetrics(after), after.events).state === 'signal-lost') return;
+    const t = after.objects.find(o => o.isTarget);
+    const twins = after.objects.filter(o => !o.isTarget && o.lum === t.lum && Math.abs(o.hue - t.hue) % 360 < 1);
+    assert.ok(twins.length >= 2, scene.id);
+    n++;
+  });
+  assert.equal(n, 15);
+});
+
 test('the honesty label is in the permanent top bar', () => {
   const bar = read('index.html').split('<header')[1].split('</header>')[0];
   for (const word of ['Synthetic', 'proxy', 'simulated', 'no person measured']) {

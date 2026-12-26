@@ -31,8 +31,8 @@
     { rule: 'color', name: 'Hue flattened', what: 'Color-coded targets lose the only thing that set them apart when every hue is flattened.' }
   ];
   var QUALIFIER = '9 of 24 describes this designed set of synthetic scenes and is not a real-world rate.';
-  var DESIGN = 'All 9 lost targets are in the 9 scenes built to trigger these failures (3 of each kind); the other 15 scenes lose none.';
-  var FAIRNESS = 'Three of the 9, the flipped ones, are a judgement call: they are probably still easy to see, and without that rule the count would be 6.';
+  var DESIGN = 'All 9 lost targets are in the 9 scenes built to trigger these failures (3 of each kind); the rules flag none of the other 15.';
+  var FAIRNESS = 'Three of the 9, the flipped ones, are a judgement call: each is now the only shape of its shade, so it may even be easier to find. Without that rule the count would be 6.';
   var CHECKLIST = [
     'Before editing, name the thing to be found.',
     'Keep the original so you can compare.',
@@ -42,12 +42,13 @@
     'Is it still lighter, or darker, than its background, the same way as before?',
     'If you are unsure, go back a step and ask the person or their vision professional.'
   ];
-  var FOOTER = 'In 72 children with CVI, algorithmic clutter metrics correlated with observed clutter but not with ' +
-    'visual fatigue, and the authors conclude that algorithms alone may not fully capture clutter ' +
+  var FOOTER = 'In 72 children with CVI, some algorithmic clutter metrics correlated with observed clutter and none with ' +
+    'visual fatigue, and the authors conclude that algorithms alone may not fully capture environmental clutter ' +
     '(Van Hove, Damiano and Ben Itzhak, 2025, doi:10.1111/opo.13447). ' +
     'This card reports metrics and abstains. It claims no benefit to any person.';
   var LIMITS = [
     'Synthetic scenes drawn by code. Nothing measures a person.',
+    'Not flagged does not mean easy to find. In all 15 scenes the rules do not flag, at least two other shapes end up the same shade and color as the target at strong.',
     'Congestion-lite and crowding load are proxies, not the published models.',
     DESIGN,
     FAIRNESS,
@@ -113,7 +114,7 @@
 
   function guidance(k) {
     var n = k.n;
-    if (k.pass === 3) return 'L3 passes. All ' + n + ' stay less cluttered with the target kept.';
+    if (k.pass === 3) return 'L3 passes. All ' + n + ' stay less cluttered and none is flagged.';
     var lost = k.levels[2].lost;
     var tail = lost ? ' At L3, ' + lost + ' of ' + n + ' lose the target.' : '';
     if (k.pass === 0) {

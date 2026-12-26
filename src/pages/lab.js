@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var CS = window.CS, A = CS.analysis, S = CS.scene, U = CS.ui;
-  var WORDS = { original: 'Nothing removed yet', clearer: 'Less cluttered, target kept', abstain: 'Unsure: a person should check', 'signal-lost': 'Target lost' };
+  var WORDS = { original: 'Nothing removed yet', clearer: 'Less cluttered, target not flagged', abstain: 'Unsure: a person should check', 'signal-lost': 'Target lost' };
   var ACTION = {
     clearer: ['Record: use L', ''],
     abstain: ['Record: hold L', ' for a person'],
