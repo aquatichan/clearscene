@@ -40,14 +40,16 @@
           '<h1 tabindex="-1">Checklist: did your picture keep what matters?</h1>' +
           '<p>Use this on a picture or worksheet you have simplified. It is a check on the picture, not advice about a person.</p>' +
           '<ul class="checklist">' + A.CHECKLIST.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' +
-          '<h2>Strongest setting with no target flag, scene by scene</h2>' +
-          '<p>From the 24 drawn scenes. \u201cNone\u201d means even light simplifying left it unsure.</p>' +
+          '<p class="note">' + art.qualifier + '</p>' +
+          '<h2>Limits</h2><ul class="limits">' + art.limits.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+          '<h2>Your reviews</h2>' + reviewsHtml(art.reviews) +
+          U.more('Strongest setting with no target flag, scene by scene', '<p>From the 24 drawn scenes. \u201cNone\u201d means even light simplifying left it unsure.</p>' +
           '<ul class="passes">' + A.scenes.map(function (_, i) {
             var p = A.passLevel(i);
             return '<li><a href="#/lab?scene=' + (i + 1) + '&level=' + (p || 1) + '">' + U.esc(U.sceneName(i)) + '</a> <b>' + (p ? A.LEVELS[p] : 'None') + '</b></li>';
           }).join('') + '</ul>' +
-          '<p>' + art.scope + '</p>' +
-          '<h2>The level each scene kind passes</h2>' +
+          '<p>' + art.scope + '</p>') +
+          U.more('The level each scene kind passes',
           '<div class="scroll"><table class="left kinds"><caption>Each cell counts scenes of that kind at strength L1, L2 or L3. A kind passes a level only if every scene is less cluttered and unflagged.</caption>' +
           '<thead><tr><th>Scene kind</th><th>Scenes</th><th>L1</th><th>L2</th><th>L3</th><th>Guidance</th></tr></thead><tbody>' +
           art.kinds.map(function (k) {
@@ -56,11 +58,8 @@
                 .map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') + '</td>';
             }).join('') + '<td class="guide">' + k.guidance + '</td></tr>';
           }).join('') + '</tbody></table></div>' +
-          '<p><b>' + art.qualifier + '</b></p>' +
-          '<h2>Across all 24</h2>' +
-          '<div class="scroll">' + U.levelTable('Mean change from L0, and verdict counts.') + '</div>' +
-          '<h2>Your reviews</h2>' + reviewsHtml(art.reviews) +
-          '<h2>Limits</h2><ul class="limits">' + art.limits.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+          '<p><b>' + art.qualifier + '</b></p>') +
+          U.more('Averages across all 24', '<div class="scroll">' + U.levelTable('Mean change from L0, and verdict counts.') + '</div>') +
           '<p>' + art.footer + ' ' + U.cite(6) + '</p>' +
           '<p class="note">Checksum ' + art.checksum + ' (detects an accidental edit; it is not a signature). Reviewed by: ______________</p>' +
           '</article>' +

@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  var CS = window.CS, A = CS.analysis;
+  var CS = window.CS, A = CS.analysis, U = CS.ui;
   var MAX_BYTES = 15 * 1024 * 1024, MAX_PIXELS = 40e6, TYPES = /^image\/(png|jpeg|webp|gif)$/;
   // Kept while the tab is open so moving between pages does not lose the pictures.
   var kept = { a: null, b: null, spot: null, size: 8, grey: false, ticks: {} };
@@ -39,7 +39,7 @@
     view.innerHTML =
       '<section class="sheet-paper own">' +
         '<h1 tabindex="-1">Check your own pictures.</h1>' +
-        '<p>Load the original and your simplified version, mark what needs to be found, then compare and go through the checklist.</p>' +
+        '<p>Load a picture and your simplified version of it.</p>' +
         '<p class="privacy"><b>Your pictures stay in this browser tab. Nothing is uploaded or saved.</b> Reloading or closing the tab clears them.</p>' +
         '<div class="load">' +
           '<label>Original picture<input type="file" id="file-a" accept="image/png,image/jpeg,image/webp,image/gif"></label>' +
@@ -47,7 +47,7 @@
           '<button type="button" class="go" id="sample">Try a sample pair</button>' +
         '</div>' +
         '<p id="problem" class="problem" role="alert"></p>' +
-        '<p id="waiting" class="note">Add both pictures, or try the sample.</p>' +
+        '<p id="waiting" class="note" hidden></p>' +
         '<div id="work" hidden>' +
           '<p>Select the thing to find on the original. With the keyboard, focus the picture and use the arrow keys.</p>' +
           '<p id="shape" class="problem" hidden>These two pictures are different shapes, so the circle may not land on the same thing.</p>' +
@@ -61,13 +61,13 @@
           '<h2>Close up, at the marked spot</h2>' +
           '<div class="pair close"><figure><canvas id="zoom-a" width="320" height="320" role="img" aria-label="Close-up of the original"></canvas><figcaption>Original</figcaption></figure>' +
             '<figure><canvas id="zoom-b" width="320" height="320" role="img" aria-label="Close-up of the simplified version"></canvas><figcaption>Simplified</figcaption></figure></div>' +
-          '<p class="note">The same position is used in both, so the two pictures should be the same shape. There is no score here: ClearScene\u2019s measures only work on its own drawings, and have not been tested on photographs.</p>' +
+          U.more('About this comparison', '<p class="note">The same position is used in both, so the two pictures should be the same shape. There is no score here: ClearScene\u2019s measures only work on its own drawings, and have not been tested on photographs.</p>') +
+          '<h2>Checklist</h2>' +
+          '<ul class="ticks">' + A.CHECKLIST.map(function (c, i) {
+            return '<li><label><input type="checkbox" data-tick="' + i + '"' + (kept.ticks[i] ? ' checked' : '') + '> ' + c + '</label></li>';
+          }).join('') + '</ul>' +
+          '<p class="note">A check on your pictures, not advice about a person. No score: not tested on photographs.</p>' +
         '</div>' +
-        '<h2>Checklist</h2>' +
-        '<ul class="ticks">' + A.CHECKLIST.map(function (c, i) {
-          return '<li><label><input type="checkbox" data-tick="' + i + '"' + (kept.ticks[i] ? ' checked' : '') + '> ' + c + '</label></li>';
-        }).join('') + '</ul>' +
-        '<p class="note">A check on your pictures, not advice about a person.</p>' +
       '</section>';
 
     var $ = function (id) { return view.querySelector('#' + id); };
@@ -112,6 +112,7 @@
       var ready = !!(kept.a && kept.b);
       $('work').hidden = !ready;
       $('waiting').hidden = ready;
+      $('waiting').hidden = !(kept.a || kept.b) || ready;
       $('waiting').textContent = kept.a ? 'Original loaded. Now add the simplified version.'
         : kept.b ? 'Simplified version loaded. Now add the original.' : 'Add both pictures, or try the sample.';
       if (!ready) return;

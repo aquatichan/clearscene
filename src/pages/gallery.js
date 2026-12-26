@@ -11,17 +11,16 @@
     view.innerHTML =
       '<section class="dark">' +
         '<h1 tabindex="-1">All 24 scenes. Choose how hard to simplify.</h1>' +
-        '<p class="note">The circle marks what you are looking for. A dashed circle means it was deleted. Unsure means the clutter fell but the target also got harder to tell apart. Pick a scene to open it.</p>' +
+        '<p class="note">The circle marks the target. Dashed means it was deleted.</p>' +
         '<div class="levels" role="group" aria-label="Simplification level">' + [1, 2, 3].map(function (l) {
-          var c = A.countsAt(l);
-          return '<button type="button" data-level="' + l + '"><b>' + A.LEVELS[l] + '</b><span>' + c.clearer + ' less cluttered</span><span>' +
-            c.abstain + ' unsure</span><span>' + c.lost + ' target lost</span></button>';
+          return '<button type="button" data-level="' + l + '"><b>' + A.LEVELS[l] + '</b></button>';
         }).join('') + '</div>' +
         '<div class="filters" role="group" aria-label="Filter by verdict" id="filters"></div>' +
-        '<p class="note" id="count" role="status"></p>' +
+        '<p class="sr" id="count" role="status"></p>' +
         '<ul class="contact" id="contact"></ul>' +
         '<div class="empty" id="empty" hidden></div>' +
-        '<p class="note">' + A.QUALIFIER + ' Synthetic scenes, proxy metrics.</p>' +
+        '<p class="note">' + A.QUALIFIER + ' Not flagged does not mean easy to find.</p>' +
+        U.more('What the colors mean', '<p>Green: less cluttered and not flagged. Amber, Unsure: the clutter fell but the target also got harder to tell apart. Red: target lost. Select a scene to open it.</p>') +
       '</section>';
 
     var $ = function (id) { return view.querySelector('#' + id); };
@@ -47,7 +46,7 @@
         return '<li data-v="' + state + '"><a href="#/lab?scene=' + (i + 1) + '&level=' + level + '">' +
           '<canvas width="320" height="200" data-scene="' + i + '" aria-hidden="true"></canvas>' +
           '<span class="frame-name"><b>' + (i + 1) + '</b> ' + U.esc(A.scenes[i].label) + '</span>' +
-          '<span class="frame-state">' + A.STATE_WORDS[state] + (reviewed ? ', reviewed' : '') + '</span></a></li>';
+          '<span class="frame-state' + (state === 'clearer' && !reviewed ? ' sr' : '') + '">' + A.STATE_WORDS[state] + (reviewed ? ', reviewed' : '') + '</span></a></li>';
       }).join('');
       [].forEach.call($('contact').querySelectorAll('canvas'), function (canvas) {
         S.draw(canvas, +canvas.getAttribute('data-scene'), level, { heavy: 1.6 });

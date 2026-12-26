@@ -1,3 +1,12 @@
+/* Secondary text, one click away. */
+.more{max-width:900px;margin:12px auto 0;border-bottom:1px solid var(--rule);text-align:left}
+.more summary{cursor:pointer;min-height:40px;padding:8px 0;font-weight:600;font-size:.95rem}
+.more[open]{padding-bottom:16px}
+.sheet-paper>.more,.guideline>.more{margin-left:0}
+.poster .more,.dark .more{border-color:#4b4e59}
+.under{text-align:center;margin-top:8px;font-size:.9rem}
+.start .note{margin-left:auto;margin-right:auto}
+
 /* Start */
 .start{text-align:center;padding-top:16px;padding-bottom:32px}
 .intro{margin:0 auto 10px;max-width:46em;color:var(--ink-soft)}
@@ -74,7 +83,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:currentColor}
 .filters{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}
 .filters button{min-height:40px;border-bottom:3px solid transparent}
 .filters button[aria-pressed="true"]{border-bottom-color:var(--paper);font-weight:600}
-.contact{list-style:none;padding:0;margin-top:12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.contact{list-style:none;padding:0;margin-top:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .contact a{display:block;text-decoration:none;padding:6px;background:#0d0e13;height:100%;border-bottom:8px solid var(--v)}
 .contact li{--v:#6d7183}
 .contact li[data-v="clearer"]{--v:#2f9a80}
@@ -97,7 +106,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:currentColor}
 .grid-chart thead small{font-weight:400}
 .grid-chart .group th{padding-top:18px;font-weight:600}
 .cell{display:block;padding:4px 8px;text-decoration:none;font-family:'Bricolage',sans-serif}
-.cell.clearer{background:#d5e7e2;color:#0b4336}
+.cell.clearer{color:#0b6b55;font-weight:600}
 .cell.abstain{background:#f6dfae;color:#4d3100}
 .cell.signal-lost{background:var(--red);color:#fff;font-weight:600}
 a.cell:hover{text-decoration:underline}

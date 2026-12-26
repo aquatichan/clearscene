@@ -34,6 +34,9 @@
       }).join('') + '</tbody></table>';
   }
 
-  CS.ui = { levelTable: levelTable, esc: esc, cite: cite, pct: pct, words: words, sceneName: sceneName };
+  // Secondary text, one click away.
+  function more(summary, html) { return '<details class="more"><summary>' + summary + '</summary>' + html + '</details>'; }
+
+  CS.ui = { more: more, levelTable: levelTable, esc: esc, cite: cite, pct: pct, words: words, sceneName: sceneName };
   CS.pages = {};
 })();

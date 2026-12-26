@@ -110,11 +110,14 @@
         return;
       }
       // Space and arrows stay native on controls; on the page itself they drive the hero.
-      if (/^(A|BUTTON|INPUT|SELECT)$/.test(el.tagName)) return;
+      if (/^(A|BUTTON|INPUT|SELECT|SUMMARY)$/.test(el.tagName)) return;
       if (current && current.instance.key && current.instance.key(e.key)) e.preventDefault();
     });
 
     window.addEventListener('hashchange', render);
+    window.addEventListener('beforeprint', function () {
+      [].forEach.call(view.querySelectorAll('details'), function (d) { d.open = true; });
+    });
     var resizeTimer = 0;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);

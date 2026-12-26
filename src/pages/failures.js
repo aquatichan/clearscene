@@ -12,19 +12,8 @@
     view.innerHTML =
       '<section class="sheet-paper">' +
         '<h1 tabindex="-1">Nine lost targets, three causes.</h1>' +
-        '<p class="note">All nine happen at the strongest setting (L3). Drag the red line to compare. ' + A.QUALIFIER + ' The scene kinds were designed to expose these three causes.</p>' +
-        '<h2>How a target counts as lost</h2>' +
-        '<p>ClearScene has a \u201cstands out\u201d score: how different the target\u2019s shade is from the background, plus how different its color is from the closest other object. ' +
-        'In ' + A.scoreRoseCount() + ' of the 9 that score went up, because the background turned lighter or the shades were pushed apart. The score cannot see everything, so three rules decide:</p>' +
-        '<ul class="limits">' +
-        '<li><b>Deleted (3).</b> The target is gone. The score drops to zero.</li>' +
-        '<li><b>Blends in (3).</b> Every other object now has the same shade and color as the target. The score still rose, because the background turned white. The score is a poor measure here.</li>' +
-        '<li><b>Flipped (3).</b> The target went from lighter than its background to darker. ' + A.FAIRNESS + '</li>' +
-        '</ul>' +
-        '<h2>How much of this is by design</h2>' +
-        '<p>' + A.DESIGN + ' The 24 are 12 everyday scenes, 3 with a small pale target, 3 with a mid-tone target, 3 told apart by color and 3 crowded ones. ' +
-        'So the count shows that these three failures can happen while clutter scores improve. It does not show how often they happen.</p>' +
-        '<h2>Compare one</h2>' +
+        '<p class="note">All at the strongest setting (L3), in scenes built to fail. ' + A.QUALIFIER + ' Drag the red line to compare.</p>' +
+        '<p class="note">' + A.FAIRNESS + '</p>' +
         '<div class="autopsy">' +
           '<div>' +
             '<div class="compare" id="compare">' +
@@ -38,13 +27,20 @@
           '<div class="facts" aria-live="polite"><h2 id="name"></h2><div id="lines"></div></div>' +
         '</div>' +
         groups.map(function (g) {
-          return '<section class="mechanism"><h2>' + g.name + ', ' + g.scenes.length + ' of 9</h2><p>' + g.what +
-            (g.rule === 'color' ? ' Color variability matters for clutter and is captured by Feature Congestion, not by edge density ' + U.cite(1) + '.' : '') +
-            '</p><div class="three">' + g.scenes.map(function (i) {
+          return '<section class="mechanism"><h2>' + g.name + ', ' + g.scenes.length + ' of 9</h2><div class="three">' + g.scenes.map(function (i) {
               return '<button type="button" data-scene="' + i + '"><canvas width="320" height="200" data-thumb="' + i + '" aria-hidden="true"></canvas>' +
                 '<span>' + U.esc(U.sceneName(i)) + '</span></button>';
             }).join('') + '</div></section>';
         }).join('') +
+        U.more('How a target counts as lost, and how much is by design',
+          '<p>ClearScene has a \u201cstands out\u201d score: how different the target\u2019s shade is from the background, plus how different its color is from the closest other object. ' +
+          'In ' + A.scoreRoseCount() + ' of the 9 that score went up, because the background turned lighter or the shades were pushed apart. The score cannot see everything, so three rules decide:</p>' +
+          '<ul class="limits">' +
+          groups.map(function (g) { return '<li><b>' + g.name + '.</b> ' + g.what + '</li>'; }).join('') +
+          '</ul>' +
+          '<p>Color variability matters for clutter and is captured by Feature Congestion, not by edge density ' + U.cite(1) + '.</p>' +
+          '<p>' + A.DESIGN + ' The 24 are 12 everyday scenes, 3 with a small pale target, 3 with a mid-tone target, 3 told apart by color and 3 crowded ones. ' +
+          'So the count shows that these three failures can happen while clutter scores improve. It does not show how often they happen.</p>') +
       '</section>';
 
     var $ = function (id) { return view.querySelector('#' + id); };

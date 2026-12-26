@@ -31,13 +31,15 @@
             return '<button type="button" data-level="' + l + '">' + A.LEVELS[l].split(' ')[0] +
               '<span class="long">' + A.LEVELS[l].slice(A.LEVELS[l].split(' ')[0].length) + '</span></button>';
           }).join('') + '</div></div>' +
-        '<div class="verdict"><div class="say"><p class="word" id="word" role="status"></p><p id="reason"></p><p id="override"></p><p id="passes"></p></div>' +
+        '<div class="verdict"><div class="say"><p class="word" id="word" role="status"></p><p id="reason"></p></div>' +
           '<div class="decide"><button type="button" class="go" id="record"></button><p id="recorded"></p></div></div>' +
-        '<div class="scroll"><table class="metrics">' +
+        '<div class="under"><label><input type="checkbox" id="ring" checked> Outline the target</label></div>' +
+        U.more('Numbers and notes',
+          '<p id="override"></p><p id="passes"></p>' +
+          '<div class="scroll"><table class="metrics">' +
           '<thead><tr><th>Measure</th><th>Original</th><th id="now-head">Now</th><th>Change</th></tr></thead><tbody id="metrics"></tbody></table></div>' +
-        '<p class="note">All four are computed from this scene\u2019s computer-drawn objects, not from a person. L1 to L3 are three strengths of simplifying. Crowding load is a spacing-sensitive proxy, Bouma-motivated, not fitted ' + U.cite(3) + U.cite(4) +
-          '. <label><input type="checkbox" id="ring" checked> Outline the target</label></p>' +
-        '<p class="note keys">Keys: arrows change level, space goes to the next one, [ and ] change scene, 1 to 8 change page.</p>' +
+          '<p class="note">All four are computed from this scene\u2019s computer-drawn objects, not from a person. L1 to L3 are three strengths of simplifying. Crowding load is a spacing-sensitive proxy, Bouma-motivated, not fitted ' + U.cite(3) + U.cite(4) + '.</p>' +
+          '<p class="note keys">Keys: arrows change level, space goes to the next one, [ and ] change scene, 1 to 8 change page.</p>') +
       '</section>';
 
     var $ = function (id) { return view.querySelector('#' + id); };
