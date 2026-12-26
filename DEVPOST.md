@@ -93,6 +93,8 @@ We learned that "the clutter went down" and "you can still find it" are separate
 
 ## Attribution
 
+The video shows Figures 1 and 2 of Manley, Bennett and Merabet (2022), https://doi.org/10.3390/children9081114, used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Figure 2 is cropped to the toybox success rate and reaction time.
+
 All scenes are drawn by our code. Fonts are Bricolage Grotesque and IBM Plex Mono (SIL Open Font License). There are no third-party code libraries. The before and after slider idea comes from tools such as JuxtaposeJS, rebuilt here with a standard range input. The Feature Congestion idea is from Rosenholtz and colleagues; an existing Python package, visual-clutter, computes it on real images (https://github.com/kargaranamir/visual-clutter).
 
 ## AI tools

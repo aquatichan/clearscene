@@ -24,4 +24,4 @@ Recording: `video/ClearScene-runthrough.mp4`, 1440 by 900, 1:40, no sound. The s
 - Walter and others (2024), https://doi.org/10.1038/s41598-024-53642-8
 - Van Hove, Damiano and Ben Itzhak (2025), https://doi.org/10.1111/opo.13447
 
-The cards are our own layout; no figure is copied from a paper. The description discloses the AI tools, including ElevenLabs (see `DEVPOST.md`).
+The video shows Figures 1 and 2 of Manley and others (2022), used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Figure 2 is cropped to the toybox success rate and reaction time. The other cards are our own layout. The description discloses the AI tools, including ElevenLabs (see `DEVPOST.md`).
